@@ -1,0 +1,1406 @@
+top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .balance-label {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .balance-amount {
+            font-size: 52px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .balance-stars {
+            font-size: 28px;
+            vertical-align: middle;
+        }
+
+        .balance-hint {
+            font-size: 13px;
+            color: #667eea;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        .loyalty-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .loyalty-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .loyalty-title {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .loyalty-level {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .level-icon {
+            font-size: 24px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #a0a0a0;
+            text-align: right;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '⭐';
+            font-size: 24px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .package-card:hover::before,
+        .package-card.selected::before {
+            opacity: 0.2;
+        }
+
+        .package-card.selected {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+.package-card.popular {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .package-stars {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .package-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .achievements-section {
+            margin-bottom: 25px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .achievement {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .achievement.unlocked {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: 28px;
+            filter: grayscale(100%);
+            opacity: 0.3;
+            transition: all 0.3s;
+        }
+
+        .achievement.unlocked .achievement-icon {
+            filter: grayscale(0%);
+            opacity: 1;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        .achievement-name {
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+
+        .achievement.unlocked .achievement-name {
+            color: #ffd700;
+        }
+
+        .history-section {
+            margin-bottom: 25px;
+        }
+
+        .history-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #a0a0a0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-info h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .history-info p {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .history-amount {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .profile-section {
+            display: none;
+            margin-bottom: 25px;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-id {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .profile-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 16px;
+        }
+
+        .menu-arrow {
+            font-size: 20px;
+            color: #a0a0a0;
+        }
+
+        .payment-section {
+            margin-bottom: 25px;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .payment-method.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .payment-desc {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .payment-check {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .payment-method.selected .payment-check {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .buy-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .gift-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(238, 90, 36, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            animation: fadeIn 0.3s;
+        }
+
+        .gift-section.active {
+            display: block;
+        }
+
+        .gift-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .gift-input::placeholder {
+            color: #666;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(26, 26, 46, 0.9) 0%, #1a1a2e 100%);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            color: #ffd700;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+        }
+
+        .nav-item.active .nav-icon {
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            color: #a0a0a0;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 15px;
+border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .buy-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buy-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .buy-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .buy-option.selected {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+        }
+
+        .buy-option-stars {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .buy-option-label {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .content-wrapper {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-bg" id="starsBg"></div>
+
+    <div class="loader" id="loader">
+        <div class="loader-star">⭐</div>
+        <div class="loader-text">FAY STARS</div>
+    </div>
+
+    <div class="container content-wrapper" id="mainContent" style="opacity: 0;">
+        
+        <header class="header animate-in" id="mainHeader">
+            <h1 class="logo">FAY STARS ⭐</h1>
+            <div class="price-tag">1.45₽ за звезду</div>
+        </header>
+
+        <div class="balance-card animate-in" id="balanceCard" onclick="openQuickBuy()">
+            <div class="balance-label">Ваш баланс</div>
+            <div class="balance-amount">
+                <span id="userBalance">12</span><span class="balance-stars">⭐</span>
+            </div>
+            <div class="balance-hint">💡 Нажмите чтобы купить звёзды</div>
+        </div>
+
+        <div class="loyalty-card animate-in" id="loyaltyCard">
+            <div class="loyalty-header">
+                <span class="loyalty-title">Уровень лояльности</span>
+                <div class="loyalty-level">
+                    <span class="level-icon">🥇</span>
+                    <span>Gold</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+            <div class="progress-text">650 / 1000 ⭐ до Platinum</div>
+        </div>
+
+        <div class="animate-in" id="packagesSection">
+            <h2 class="section-title">Пакеты звёзд</h2>
+            <div class="packages-grid">
+                <div class="package-card" data-stars="50" data-price="73">
+                    <div class="package-stars">50⭐</div>
+                    <div class="package-price">73₽</div>
+                </div>
+                <div class="package-card" data-stars="100" data-price="145">
+                    <div class="package-stars">100⭐</div>
+                    <div class="package-price">145₽</div>
+                </div>
+                <div class="package-card" data-stars="250" data-price="363">
+                    <div class="package-stars">250⭐</div>
+                    <div class="package-price">363₽</div>
+                </div>
+                <div class="package-card" data-stars="500" data-price="725">
+                    <div class="package-stars">500⭐</div>
+                    <div class="package-price">725₽</div>
+                </div>
+<div class="package-card popular selected" data-stars="1000" data-price="1450">
+                    <span class="popular-badge">ПОПУЛЯРНОЕ</span>
+                    <div class="package-stars">1000⭐</div>
+                    <div class="package-price">1,450₽</div>
+                </div>
+                <div class="package-card" data-stars="2500" data-price="3625">
+                    <div class="package-stars">2500⭐</div>
+                    <div class="package-price">3,625₽</div>
+                </div>
+                <div class="package-card" data-stars="5000" data-price="7250">
+                    <div class="package-stars">5000⭐</div>
+                    <div class="package-price">7,250₽</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="achievements-section animate-in" id="achievementsSection">
+            <h2 class="section-title" style="margin-bottom: 15px;">Достижения</h2>
+            <div class="achievements-grid">
+                <div class="achievement unlocked">
+                    <span class="achievement-icon">🌟</span>
+                    <span class="achievement-name">Первые<br>звёзды</span>
+                </div>
+                <div class="achievement unlocked">
+                    <span class="achievement-icon">💎</span>
+                    <span class="achievement-name">VIP<br>клиент</span>
+                </div>
+                <div class="achievement unlocked">
+                    <span class="achievement-icon">🚀</span>
+                    <span class="achievement-name">Быстрый<br>старт</span>
+                </div>
+                <div class="achievement">
+                    <span class="achievement-icon">👑</span>
+                    <span class="achievement-name">Король<br>звёзд</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section animate-in" id="historySection">
+            <h2 class="section-title">История покупок</h2>
+            <div class="history-filters">
+                <button class="filter-btn active" onclick="filterHistory('all')">Все</button>
+                <button class="filter-btn" onclick="filterHistory('buy')">Покупки</button>
+            </div>
+            <div class="history-list">
+                <div class="history-item" data-type="buy">
+                    <div class="history-info">
+                        <h4>Покупка звёзд</h4>
+                        <p>22 февраля, 14:30</p>
+                    </div>
+                    <div class="history-amount">+1000⭐</div>
+                </div>
+                <div class="history-item" data-type="buy">
+                    <div class="history-info">
+                        <h4>Покупка звёзд</h4>
+                        <p>20 февраля, 10:15</p>
+                    </div>
+                    <div class="history-amount">+500⭐</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section" id="profileSection">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name" id="profileName">Пользователь</div>
+                <div class="profile-id">ID: <span id="profileId">123456789</span></div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="statBalance">12</div>
+                    <div class="stat-label">Звёзд</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPurchases">2</div>
+                    <div class="stat-label">Покупок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">1500</div>
+                    <div class="stat-label">Всего куплено</div>
+                </div>
+            </div>
+
+            <div class="profile-menu">
+                <div class="menu-item" onclick="showSettings()">
+                    <div class="menu-icon">⚙️</div>
+<div class="menu-text">Настройки</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showSupport()">
+                    <div class="menu-icon">💬</div>
+                    <div class="menu-text">Поддержка</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gift-section" id="giftSection">
+            <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                <span>🎁</span> Подарить звёзды
+            </h3>
+            <input type="text" class="gift-input" placeholder="@username получателя" id="giftUsername">
+            <input type="number" class="gift-input" placeholder="Количество звёзд" id="giftAmount">
+            <button class="buy-button" style="margin-bottom: 0;" onclick="sendGift()">Подарить звёзды</button>
+        </div>
+
+        <div class="payment-section animate-in" id="paymentSection">
+            <h2 class="section-title">Способ оплаты</h2>
+            <div class="payment-methods">
+                <div class="payment-method selected" onclick="selectPayment(this)">
+                    <div class="payment-icon">💳</div>
+                    <div class="payment-info">
+                        <div class="payment-name">Банковская карта</div>
+                        <div class="payment-desc">Visa, Mastercard, МИР</div>
+                    </div>
+                    <div class="payment-check">✓</div>
+                </div>
+                <div class="payment-method" onclick="selectPayment(this)">
+                    <div class="payment-icon">🏦</div>
+                    <div class="payment-info">
+                        <div class="payment-name">СБП</div>
+                        <div class="payment-desc">Система быстрых платежей</div>
+                    </div>
+                    <div class="payment-check"></div>
+                </div>
+                <div class="payment-method" onclick="selectPayment(this)">
+                    <div class="payment-icon">✈️</div>
+                    <div class="payment-info">
+                        <div class="payment-name">Telegram Pay</div>
+                        <div class="payment-desc">Оплата через Telegram</div>
+                    </div>
+                    <div class="payment-check"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="buy-button animate-in" id="buyBtn" onclick="buyStars()">
+            Купить 1000⭐ за 1,450₽
+        </button>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('buy', this)">
+            <span class="nav-icon">⭐</span>
+            <span class="nav-label">Купить</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('gift', this)">
+            <span class="nav-icon">🎁</span>
+            <span class="nav-label">Подарить</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('history', this)">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">История</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile', this)">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Профиль</span>
+        </div>
+    </nav>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">✨</div>
+            <h2 class="modal-title" id="modalTitle">Успешно!</h2>
+            <div id="modalBody">
+                <p class="modal-text" id="modalText">Ваши звёзды уже в пути</p>
+                <div class="modal-buttons" id="modalButtons">
+                    <button class="modal-btn primary" onclick="closeModal()">Отлично</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+        
+        const API_URL = 'http://localhost:3000/api';
+        
+        let userData = {
+updateDisplay();
+                    showModal('🎉', 'Демо-режим', `${stars}⭐ зачислены!`);
+                    tg.HapticFeedback.notificationOccurred('success');
+                }, 1500);
+            }
+        }
+        
+        async function testConfirm(orderId) {
+            showModal('⏳', 'Зачисление', 'Отправляем звёзды...');
+            
+            try {
+                const response = await fetch(`${API_URL}/confirm-payment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    userData = data.user;
+                    updateDisplay();
+                    showModal('🎉', 'Успешно!', `${userData.balance}⭐ на счету!`);
+                }
+            } catch (error) {
+                showModal('❌', 'Ошибка', 'Попробуйте позже');
+            }
+        }
+        
+        function buyStars() {
+            const selected = document.querySelector('.package-card.selected');
+            const stars = parseInt(selected.dataset.stars);
+            const price = parseInt(selected.dataset.price);
+            showPaymentMethodModal({stars, price});
+        }
+        
+        function selectPayment(element) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+        
+        function sendGift() {
+            const username = document.getElementById('giftUsername').value;
+            const amount = parseInt(document.getElementById('giftAmount').value);
+            
+            if (!username || !amount) {
+                showModal('⚠️', 'Ошибка', 'Заполните все поля');
+                return;
+            }
+            
+            if (amount > userData.balance) {
+                showModal('⚠️', 'Ошибка', 'Недостаточно звёзд');
+                return;
+            }
+            
+            userData.balance -= amount;
+            updateDisplay();
+            showModal('🎉', 'Отправлено!', `${amount}⭐ отправлены ${username}`);
+            document.getElementById('giftUsername').value = '';
+            document.getElementById('giftAmount').value = '';
+        }
+        
+        function showModal(icon, title, content, isHtml = false) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            
+            const modalBody = document.getElementById('modalBody');
+            if (isHtml) {
+                modalBody.innerHTML = content + '<div class="modal-buttons" id="modalButtons"></div>';
+            } else {
+                modalBody.innerHTML = `
+                    <p class="modal-text">${content}</p>
+                    <div class="modal-buttons" id="modalButtons">
+                        <button class="modal-btn primary" onclick="closeModal()">OK</button>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            selectedPackage = null;
+            selectedMethod = null;
+        }
+        
+        function switchTab(tab, element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            const sections = ['mainHeader', 'balanceCard', 'loyaltyCard', 'packagesSection', 
+                             'achievementsSection', 'historySection', 'profileSection', 
+                             'giftSection', 'paymentSection', 'buyBtn'];
+            
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+if (tab === 'buy') {
+                document.getElementById('mainHeader').style.display = 'block';
+                document.getElementById('balanceCard').style.display = 'block';
+                document.getElementById('loyaltyCard').style.display = 'block';
+                document.getElementById('packagesSection').style.display = 'block';
+                document.getElementById('achievementsSection').style.display = 'block';
+                document.getElementById('paymentSection').style.display = 'block';
+                document.getElementById('buyBtn').style.display = 'block';
+            } else if (tab === 'gift') {
+                document.getElementById('balanceCard').style.display = 'block';
+                document.getElementById('giftSection').style.display = 'block';
+                document.getElementById('giftSection').classList.add('active');
+            } else if (tab === 'history') {
+                document.getElementById('balanceCard').style.display = 'block';
+                document.getElementById('historySection').style.display = 'block';
+            } else if (tab === 'profile') {
+                document.getElementById('profileSection').style.display = 'block';
+                document.getElementById('balanceCard').style.display = 'block';
+            }
+            
+            tg.HapticFeedback.impactOccurred('light');
+        }
+        
+        function filterHistory(type) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function showSettings() {
+            showModal('⚙️', 'Настройки', 'Настройки скоро будут доступны');
+        }
+        
+        function showSupport() {
+            tg.openTelegramLink('https://t.me/faystars');
+        }
+        
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                const stars = this.dataset.stars;
+                const price = this.dataset.price;
+                document.getElementById('buyBtn').textContent = Купить ${stars}⭐ за ${parseInt(price).toLocaleString()}₽;
+            });
+        });
+        
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
+id: null,
+            balance: 12,
+            purchases: 2,
+            totalBought: 1500
+        };
+        
+        function createStars() {
+            const container = document.getElementById('starsBg');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        
+        async function initApp() {
+            createStars();
+            
+            const tgUser = tg.initDataUnsafe.user;
+            if (tgUser) {
+                userData.id = tgUser.id;
+                document.getElementById('profileName').textContent = tgUser.first_name || 'Пользователь';
+                document.getElementById('profileId').textContent = tgUser.id;
+                
+                try {
+                    const response = await fetch(`${API_URL}/auth`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ userId: tgUser.id, username: tgUser.username })
+                    });
+                    const data = await response.json();
+                    if (data.success) userData = data.user;
+                } catch (e) {
+                    console.log('Demo mode');
+                }
+            }
+            
+            updateDisplay();
+            
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('mainContent').style.opacity = '1';
+                }, 500);
+            }, 1500);
+        }
+        
+        function updateDisplay() {
+            document.getElementById('userBalance').textContent = userData.balance;
+            document.getElementById('statBalance').textContent = userData.balance;
+            document.getElementById('statPurchases').textContent = userData.purchases || 0;
+            document.getElementById('statTotal').textContent = userData.totalBought || 0;
+        }
+        
+        function openQuickBuy() {
+            const packages = [
+                {stars: 50, price: 73},
+                {stars: 100, price: 145},
+                {stars: 250, price: 363},
+                {stars: 500, price: 725}
+            ];
+            
+            let html = '<div class="buy-options" style="margin-bottom: 20px;">';
+            packages.forEach(pkg => {
+                html += `
+                    <div class="buy-option" onclick="selectQuickBuy(this, ${pkg.stars}, ${pkg.price})">
+                        <div>
+                            <div class="buy-option-stars">${pkg.stars}⭐</div>
+                            <div class="buy-option-label">Быстрая покупка</div>
+                        </div>
+                        <div style="font-size: 20px; font-weight: bold; color: #ffd700;">${pkg.price}₽</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            showModal('⭐', 'Выберите пакет', html, true);
+            
+            setTimeout(() => {
+                document.getElementById('modalButtons').innerHTML = `
+                    <button class="modal-btn secondary" onclick="closeModal()">Отмена</button>
+                    <button class="modal-btn primary" onclick="confirmQuickBuy()" id="quickBuyBtn" disabled>Купить</button>
+                `;
+            }, 100);
+        }
+        
+        let selectedPackage = null;
+        
+        function selectQuickBuy(element, stars, price) {
+            document.querySelectorAll('.buy-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPackage = { stars, price };
+document.getElementById('quickBuyBtn').disabled = false;
+        }
+        
+        function confirmQuickBuy() {
+            if (!selectedPackage) return;
+            closeModal();
+            showPaymentMethodModal(selectedPackage);
+        }
+        
+        function showPaymentMethodModal(pkg) {
+            let html = `
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 32px; color: #ffd700; margin-bottom: 10px;">${pkg.stars}⭐</div>
+                    <div style="color: #a0a0a0;">К оплате: ${pkg.price}₽</div>
+                </div>
+                <div class="buy-options" style="margin-bottom: 20px;">
+                    <div class="buy-option" onclick="selectPaymentMethod(this, 'card')">
+                        <div style="font-size: 24px;">💳</div>
+                        <div style="text-align: left;">
+                            <div style="font-weight: bold;">Банковская карта</div>
+                            <div style="font-size: 12px; color: #a0a0a0;">Visa, Mastercard, МИР</div>
+                        </div>
+                    </div>
+                    <div class="buy-option" onclick="selectPaymentMethod(this, 'sbp')">
+                        <div style="font-size: 24px;">🏦</div>
+                        <div style="text-align: left;">
+                            <div style="font-weight: bold;">СБП</div>
+                            <div style="font-size: 12px; color: #a0a0a0;">Система быстрых платежей</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showModal('💳', 'Способ оплаты', html, true);
+            
+            setTimeout(() => {
+                document.getElementById('modalButtons').innerHTML = `
+                    <button class="modal-btn secondary" onclick="closeModal()">Назад</button>
+                    <button class="modal-btn primary" onclick="processPayment(${pkg.stars}, ${pkg.price})" id="payBtn" disabled>Оплатить</button>
+                `;
+            }, 100);
+        }
+        
+        let selectedMethod = null;
+        
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.buy-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedMethod = method;
+            document.getElementById('payBtn').disabled = false;
+        }
+        
+        async function processPayment(stars, price) {
+            showModal('⏳', 'Обработка', 'Создаём платёж...');
+            
+            try {
+                const response = await fetch(`${API_URL}/create-payment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: userData.id,
+                        stars: stars,
+                        paymentMethod: selectedMethod
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    tg.openLink(data.paymentUrl);
+                    
+                    setTimeout(() => {
+                        showModal('🔄', 'Ожидание оплаты', 
+                            'После оплаты нажмите кнопку ниже',
+                            false
+                        );
+                        document.getElementById('modalButtons').innerHTML = `
+                            <button class="modal-btn secondary" onclick="closeModal()">Отмена</button>
+                            <button class="modal-btn primary" onclick="testConfirm('${data.orderId}')">✅ Подтвердить</button>
+                        `;
+                    }, 1000);
+                }
+            } catch (error) {
+                setTimeout(() => {
+                    userData.balance += stars;
+                    userData.purchases = (userData.purchases || 0) + 1;
+                    userData.totalBought = (userData.totalBought || 0) + stars;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FAY STARS ⭐</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loader-star {
+            font-size: 60px;
+            animation: rotate 2s linear infinite, glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #ffd700); }
+            to { filter: drop-shadow(0 0 30px #ffd700); }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 18px;
+            background: linear-gradient(90deg, #667eea, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .balance-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
